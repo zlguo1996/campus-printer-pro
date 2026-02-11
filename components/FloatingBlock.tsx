@@ -29,7 +29,7 @@ const FloatingBlockItem: React.FC<FloatingBlockProps> = ({
     <div
       className={`floating-block cursor-move ${floatClass} ${className} ${
         isActive ? 'floating-block--active' : ''
-      } ${printable ? '' : 'no-print'}`}`
+      } ${printable ? '' : 'no-print'}`
       style={{
         marginTop: `${block.top}mm`,
         width: `${block.width}mm`,
