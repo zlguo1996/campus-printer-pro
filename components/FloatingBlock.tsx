@@ -5,6 +5,7 @@ type FloatingBlockProps = {
   block: FloatingBlock;
   className?: string;
   isActive?: boolean;
+  printable?: boolean;
   onDragStart: (e: React.MouseEvent, block: FloatingBlock) => void;
   onResizeStart?: (e: React.MouseEvent, block: FloatingBlock) => void;
   onRemove?: () => void;
@@ -15,6 +16,7 @@ const FloatingBlockItem: React.FC<FloatingBlockProps> = ({
   block,
   className = '',
   isActive = false,
+  printable = true,
   onDragStart,
   onResizeStart,
   onRemove,
@@ -25,9 +27,9 @@ const FloatingBlockItem: React.FC<FloatingBlockProps> = ({
 
   return (
     <div
-      className={`floating-block no-print cursor-move ${floatClass} ${className} ${
+      className={`floating-block cursor-move ${floatClass} ${className} ${
         isActive ? 'floating-block--active' : ''
-      }`}
+      } ${printable ? '' : 'no-print'}`}`
       style={{
         marginTop: `${block.top}mm`,
         width: `${block.width}mm`,
@@ -39,7 +41,7 @@ const FloatingBlockItem: React.FC<FloatingBlockProps> = ({
       {onRemove && (
         <button
           type="button"
-          className="floating-remove-button"
+          className="floating-remove-button no-print"
           onMouseDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation();
@@ -52,7 +54,7 @@ const FloatingBlockItem: React.FC<FloatingBlockProps> = ({
       <div className="floating-block__content">{children}</div>
       {onResizeStart && (
         <div
-          className="floating-resize-handle"
+          className="floating-resize-handle no-print"
           onMouseDown={(e) => {
             e.stopPropagation();
             onResizeStart(e, block);

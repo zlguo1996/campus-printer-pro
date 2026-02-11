@@ -103,6 +103,7 @@ const PaperCanvas: React.FC<PaperCanvasProps> = ({
                 onDragStart={(e, block) => handleDragStart(e, block, onUpdateForbiddenArea)}
                 onResizeStart={(e, block) => handleResizeStart(e, block, onUpdateForbiddenArea)}
                 onRemove={() => onRemoveForbiddenArea(area.id)}
+                printable={false}
               />
             ))}
             {images.map(img => (
